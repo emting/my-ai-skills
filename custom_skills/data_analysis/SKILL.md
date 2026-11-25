@@ -1,3 +1,12 @@
+---
+name: data_analysis
+description: "Analyze CSV or Excel files and generate privacy-conscious Markdown reports with redacted previews. Use when analyzing tabular data, billing, student rosters, or marketing datasets."
+license: MIT
+metadata:
+  version: "1.1.0"
+  category: "Data Analysis"
+---
+
 # Data Analysis Skill
 
 ## Purpose
@@ -11,6 +20,7 @@ Use this skill when the user asks to:
 - Analyze a CSV file.
 - Analyze an Excel file.
 - Summarize tabular data.
+- Analyze billing, student rosters, or marketing datasets locally with redacted previews.
 - Find trends, outliers, or patterns.
 - Create a Markdown report from structured data.
 
@@ -77,7 +87,7 @@ The skill produces:
 目前風險等級：**medium**。
 
 - 不得捏造資料或來源。
-- 外部服務採唯讀或草稿模式；寫入、發佈、部署與不可逆操作前須人工批准。
+- 外部服務採唯讀或草稿模式；寫入、發佈、部署與不可逆操作前必須取得明確人工批准。
 
 ## 停止條件
 

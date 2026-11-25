@@ -19,6 +19,7 @@ description: "Diagnoses and optimizes websites, landing pages, product pages, se
 - 不使用暗黑模式；不得建議釣魚、詐騙、偽裝、惡意追蹤、隱藏取消、假倒數、假庫存或假評論。
 - 涉及兒少、醫療、金融、法律、政府服務、登入、支付或個資流程時，標記合規、隱私與資安風險。
 - 需要網路、瀏覽器自動化、爬取、第三方工具或分析非公開內容時，先確認授權與範圍。
+- 若專案根目錄存在 `DESIGN.md`，視覺與元件優化建議須對齊其色彩、字型、間距與元件 token 規範（避免以零散 ad-hoc 樣式覆蓋既定設計系統）。
 
 ## When to Use
 
@@ -69,11 +70,26 @@ output_directory: website-optimization-output/
 3. **頁面與資訊架構診斷**：檢查首屏價值、導覽、區塊順序、重要資訊、CTA、信任元素、頁尾與手機版核心資訊。
 4. **首頁與關鍵頁面架構**：依網站類型規劃 Hero、信任列、痛點、解決方案、優勢、內容、流程、案例、FAQ、CTA 與頁尾。
 5. **文案與訊息優化**：先說使用者價值，再說能力；標題具體、CTA 行動明確、FAQ 回答真實疑慮，不編造數據或案例。
-6. **UX/UI、信任元素與 CRO**：檢查視覺層級、CTA、表單摩擦、行動版點擊、錯誤提示、案例、見證、流程透明與隱私承諾。
+6. **UX/UI、信任元素與 CRO**：檢查視覺層級、`DESIGN.md` 設計系統對齊（色彩／字型／間距／元件 token）、CTA、表單摩擦、行動版點擊、錯誤提示、案例、見證、流程透明與隱私承諾。
 7. **SEO 與內容策略**：提出搜尋意圖、關鍵詞、Title、Meta Description、H1/H2、FAQ、內部連結、結構化資料與內容缺口。
-8. **效能、可近用性與技術檢核**：檢查圖片、第三方腳本、Core Web Vitals、標題階層、色彩對比、alt、label、鍵盤操作與焦點狀態。
+8. **效能、Core Web Vitals、可近用性與技術檢核**：檢查 Core Web Vitals（`.webp`/`.avif` 圖片格式、明確 `width`/`height` 防 CLS、`loading="lazy"`、非關鍵腳本 `defer`/`async`、精簡 CSS/JS 與未用 Tailwind 類別）、語意化 HTML（`<main>`、`<article>`、`<header>`、`<footer>`）、標題階層、WCAG AA 色彩對比、alt、label、鍵盤操作、焦點狀態，以及 OpenGraph／`viewport`／`title`/`description` SEO meta tags。
 9. **A/B 測試與數據追蹤**：產生假設、A/B 版本、指標與事件命名，例如 `hero_cta_click`、`form_start`、`form_submit`、`faq_expand`。
 10. **優先級與執行路線圖**：用 P0/P1/P2/P3 排序，產生角色、產出與驗收標準。
+
+## Design System (`DESIGN.md`) & Core Web Vitals 檢核要點
+
+在盤點前端實作或產出工程與設計交付規格時，必須逐項對照以下技術檢核：
+
+- **Performance & Core Web Vitals (CWV)**：
+  - **圖片與版面穩定度（CLS）**：使用 `.webp`、`.avif` 等現代格式；為圖片設定明確 `width` / `height` 避免版面位移（CLS）；首屏以下（below-the-fold）媒體加上 `loading="lazy"`。
+  - **腳本與 Bundle 精簡**：非關鍵 JS 加上 `defer` 或 `async`；清除未使用的 Tailwind CSS 類別並控制 CSS/JS bundle 體積與字型載入量。
+- **Design System Alignment（`DESIGN.md` 設計系統對齊）**：
+  - 先檢查專案根目錄是否已有 `DESIGN.md`；若已存在，交叉比對並嚴格遵循其色彩（Color Palette）、字型（Typography）、間距（Spacing）與元件樣式 token（於 Tailwind CSS 對應 `theme.extend` 或 CSS Variables），絕不覆蓋既有 `DESIGN.md`。
+  - 以設計 token 取代零散的 ad-hoc 樣式與非動態 inline style；若尚未建立 `DESIGN.md`，應先向使用者確認風格再配置。
+- **Accessibility (a11y) & SEO 技術基準**：
+  - 驗證語意化 HTML 標籤（`<main>`、`<article>`、`<header>`、`<footer>`）與單一具體 H1／H2 階層。
+  - 檢核色彩對比度符合 WCAG AA 標準、表單 `label` 完整與鍵盤焦點狀態清楚。
+  - 確認具備完整的 OpenGraph（`og:*`）meta tags、`viewport` 標籤，以及每頁唯一的 `title` / `meta description`。
 
 ## Modes
 
@@ -144,7 +160,7 @@ output_directory: website-optimization-output/
 - 每項問題都有影響、優先級與具體修改方向。
 - 文案建議不編造案例、數據、評價、媒體報導或認證。
 - 每頁有清楚 CTA 或下一步，且信任元素能降低疑慮。
-- 有手機版、SEO、效能、可近用性與技術交付檢核。
+- 有手機版、SEO、效能（含 Core Web Vitals 與資源最佳化）、可近用性（含語意標籤與 WCAG AA 對比）與技術交付檢核；若專案具 `DESIGN.md`，已確認色彩、字型與元件 token 對齊。
 - 技術建議可交付給設計師或工程師，包含角色與驗收標準。
 - 不使用暗黑模式或誤導性設計。
 

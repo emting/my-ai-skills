@@ -168,6 +168,100 @@ metadata:
 - 報告要能支持下一步決策，而不是只堆資料。
 - 若使用外部資料，保留來源或至少說明依據；若無法查證，標記可信度與缺口。
 
+## Decision Readiness Gate (決策就緒門檻) — v2 Final Quality Control
+
+**這是 research-lab v2 的最終品質控制步驟**。在輸出綜合報告前，必須通過此 Gate 才能標記為「Decision-Ready」，並記錄至 Memory Layer 供後續研究參考。Gate 會自動消費 Cross-Validation Protocol、Memory Integration Layer 與 Quality Scoring 的輸出，作為客觀量化依據。
+
+### 參考既有結構 (Reference to Existing)
+- Goals 第 4 點「產出決策報告」
+- Workflow Step 5「綜合報告」與 Anti-Drift Rules
+- 已新增的 Cross-Validation Protocol 區段
+- 已新增的 Memory Integration Layer 區段
+
+### Gate Criteria (門檻標準)
+1. **Cross-Validation Consistency** ≥ 85%：核心主張至少由 3 個獨立來源/路徑驗證，重大矛盾已解決或明確標記。
+2. **Memory Layer Integration**：所有關鍵假設、用戶歷史上下文、先前專案決策已從 Memory Layer 提取並融合；無重要遺漏。
+3. **Quality Scoring** ≥ 90% 總分（單項 ≥ 80%）：涵蓋完整性、準確性、可行動性、風險透明度、不確定性標記、來源可追溯性。
+4. **Actionability**：報告內含明確 90 天行動計畫、負責人、KPI、stop-loss 條件與 fallback 路徑。
+5. **Traceability & Uncertainty**：每項高影響結論均附來源、日期、可信度評分；高風險項目已標記。
+
+### Checklist (檢查清單)
+- [ ] Cross-Validation Protocol 已完整執行，產生多源一致性報告
+- [ ] Memory Integration Layer 已查詢並注入相關長期記憶與知識圖譜
+- [ ] Quality Scoring 模組輸出總分 ≥ 90% 且無單項低於 80%
+- [ ] 所有 Anti-Drift Rules 通過驗證
+- [ ] 反方觀點、風險與知識空白已充分披露
+- [ ] 輸出完全符合綜合報告模板格式
+- [ ] 可直接作為決策依據，無需額外澄清或補充資料
+
+### Auto-Fail Conditions (自動失敗條件)
+- Cross-Validation 發現 > 25% 核心主張缺乏獨立驗證或存在未解決矛盾 → 自動退回 Step 4 深度鑽研
+- Memory Layer 檢測到重要歷史衝突或關鍵上下文遺漏 → 必須先更新 Memory 再重啟研究流程
+- Quality Score < 85% 或任一維度 < 75% → 強制要求補強特定面向
+- 存在未標記的高風險/高不確定性結論
+- 報告僅描述現況，缺乏具體行動建議或決策選項
+- 新發現重大研究空白但未列入「下一步研究清單」
+
+### 如何使用三大 v2 輸出 (How It Consumes Prior Outputs)
+- **Cross-Validation Protocol**：提供來源多樣性、一致性分數與矛盾清單，作為證據權重與可信度計算的主要輸入。
+- **Memory Integration Layer**：確保研究不孤立，自動連結用戶長期知識圖譜、先前決策與偏好，避免重複或衝突。
+- **Quality Scoring**：產出量化分數卡，直接作為 Gate 的通過/失敗客觀數據；未達標者自動產生改進建議清單。
+
+通過 Gate 後，系統會：
+- 自動在報告標頭加入 `v2 Decision-Ready | Gate Passed: YYYY-MM-DD`
+- 將完整報告與分數卡寫入 Memory Layer
+- 產生可追蹤的決策記錄供未來研究回顧
+
+此 Gate 強化了原有 Decision Readiness 概念，使 research-lab v2 成為真正可信賴的決策支援系統，而非僅止於資訊彙整。
+
+## Research Quality Scoring System (v2)
+
+### 評分維度 (Scoring Dimensions)
+
+- **Evidence Strength (證據強度)**: 0-10，來源可信度、數據完整性、方法論嚴謹度。
+- **Cross-Validation Score (交叉驗證分)**: 0-10，多來源一致性、矛盾處理品質。
+- **Recency & Relevance (時效與相關性)**: 0-10，資料新鮮度、與研究主題匹配度。
+- **Actionability (可行動性)**: 0-10，結論是否可直接支持決策。
+- **Memory Layer Consistency (記憶層一致性)**: 0-10，與歷史研究模式、已知事實的對齊程度。
+
+### 計算方法 (Calculation Method)
+
+加權平均：
+`Q = 0.25 × Evidence + 0.25 × Cross-Validation + 0.20 × Recency + 0.15 × Actionability + 0.15 × MemoryConsistency`
+
+每項維度需附簡短說明與依據。
+
+### 輸出格式 (Output Format)
+
+```markdown
+## Research Quality Score: 8.7 / 10 (Gold Tier)
+
+| Dimension                | Score | Weight | Weighted |
+|--------------------------|-------|--------|----------|
+| Evidence Strength        | 9.0   | 25%    | 2.25     |
+| Cross-Validation         | 8.5   | 25%    | 2.125    |
+| Recency & Relevance      | 8.0   | 20%    | 1.60     |
+| Actionability            | 9.5   | 15%    | 1.425    |
+| Memory Consistency       | 8.0   | 15%    | 1.20     |
+| **Total**                | **8.7** | 100% | **8.7**  |
+
+**Threshold**: Gold (7.0-8.9) — 可作為主要決策依據，建議保留追蹤。
+```
+
+### 整合點 (Integration Points)
+
+- **與 Cross-Validation Protocol 整合**：每次交叉驗證後自動更新 Cross-Validation Score，並將驗證結果寫入 Memory Layer。
+- **與 Memory Integration Layer 整合**：Quality Score 與研究結論一併存入長期記憶，供未來研究自動比對一致性與趨勢變化。低分研究會觸發 Memory Alert。
+
+### 品質門檻 (Quality Thresholds)
+
+- **≥ 9.0 (Platinum)**: 自動核准，可直接用於高階決策。
+- **7.0–8.9 (Gold)**: 主要推薦，需附來源清單。
+- **5.5–6.9 (Silver)**: 需人工複核或補充研究。
+- **< 5.5 (Bronze / Flag)**: 強制返回 Workflow 進行額外廣度掃描或深度鑽研。
+
+此系統確保每次研究輸出都有可量化品質指標，並與 v2 的 Cross-Validation 與 Memory Layer 形成閉環。
+
 ## Activation Prompt
 
 ```markdown
