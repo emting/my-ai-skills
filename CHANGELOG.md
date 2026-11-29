@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-29 — Notion skill refresh
+- Update `agent-task-packaging` and `product-launch-gate-checklist` to v1.1.0 without changing their IDs or external permissions.
+- Add a neutral character-consistency template without introducing another executable skill.
+
+
 本檔案記錄對使用者、技能契約與公開維護流程有影響的變更。版本遵循語意化版本概念；若 manifest、輸出格式或安全邊界改變，應在此說明。
 
 ## [1.4.0] - 2026-08-18
