@@ -22,10 +22,15 @@ def test_ranked_registry_matches_evaluation_snapshot() -> None:
     results = evaluation["results"]
 
     ranked = [item for item in items if "recommendation" in item]
-    auxiliary = [item for item in items if "recommendation" not in item]
-    assert len(items) == 118
+    unranked = [item for item in items if "recommendation" not in item]
+    candidates = [item for item in unranked if "candidate" in item.get("tags", [])]
+    auxiliary = [item for item in unranked if "manifest" not in item]
+    assert len(items) == len({item["id"] for item in items}) == 129
+    assert len(candidates) == 11
     assert len(ranked) == len(results) == 108
     assert len(auxiliary) == 10
+    assert len(unranked) == len(candidates) + len(auxiliary)
+    assert items == ranked + unranked
     assert [item["recommendation"]["rank"] for item in ranked] == list(range(1, 109))
     assert {item["id"] for item in ranked} == {result["id"] for result in results}
 
@@ -50,5 +55,6 @@ def test_recommendation_distribution_and_documentation() -> None:
     index = INDEX_PATH.read_text(encoding="utf-8")
     assert "## 完整排名" in index
     assert "| 108 |" in index
+    assert "11 個 candidate skills 未納入這份測試快照" in index
     assert "OpenAPI、MCP 與 workflow 輔助 entries" in index
     assert "## References" in index

@@ -22,6 +22,8 @@
 | 風險分布 | low 23；medium 34；high 51 |
 | 外部操作 | 0 次；所有 instruction-only 技能只做唯讀 dry-run |
 
+另有 11 個 candidate skills 未納入這份測試快照，保留於 registry 且未評分。
+
 ## 完整排名
 
 | 排名 | Skill ID | 名稱 | Runtime | Risk | 分數 | 分級 | 測試範圍 | Connector | 外部寫入 | 狀態 |
@@ -249,7 +251,7 @@
 
 ## 相關檔案
 
-- [`skills.json`](../skills.json)：108 個完整 skills 依推薦排名排序；OpenAPI、MCP 與 workflow 輔助 entries 保留於排序區段之後，且不虛構測試分數。
+- [`skills.json`](../skills.json) 收錄 108 個已排名的 skills。候選技能與 OpenAPI、MCP 與 workflow 輔助 entries 均列於排序區段之後，未評分。
 - [`docs/evaluations/github-skills-test-results.json`](evaluations/github-skills-test-results.json)：逐一測試的機器可讀結果。
 - [`docs/evaluations/github-skills-test-results.csv`](evaluations/github-skills-test-results.csv)：適合試算表與分析工具的平面結果。
 - [`docs/manifest-contract.md`](manifest-contract.md)：manifest 欄位與權限資料流契約。

@@ -28,10 +28,10 @@ def main() -> int:
         raise SystemExit(f"results contain unregistered skills: {', '.join(missing)}")
 
     ranked_items: list[dict[str, Any]] = []
-    auxiliary_items: list[dict[str, Any]] = []
+    unranked_items: list[dict[str, Any]] = []
     for item in registry_items:
         if item.get("id") not in by_id:
-            auxiliary_items.append(dict(item))
+            unranked_items.append(dict(item))
             continue
         result = by_id[item["id"]]
         enriched = dict(item)
@@ -49,8 +49,9 @@ def main() -> int:
         }
         ranked_items.append(enriched)
     ranked_items.sort(key=lambda item: (item["recommendation"]["rank"], item["id"]))
-    # Keep OpenAPI/MCP/workflow compatibility references after ranked skills.
-    ranked_items.extend(auxiliary_items)
+    # Keep candidates and compatibility references after ranked skills.
+    ranked_items.extend(unranked_items)
+    candidate_count = sum("candidate" in item.get("tags", []) for item in unranked_items)
 
     ranked_registry = dict(registry)
     ranked_registry["version"] = "1.4.0"
@@ -63,7 +64,10 @@ def main() -> int:
         "source_commit": "fead9bd",
         "source_results": "docs/evaluations/github-skills-test-results.json",
         "documentation": "docs/recommendation-index.md",
-        "scope": "108 installed skills; instruction-only contract dry-runs plus one offline executable smoke test; auxiliary registry references are unranked",
+        "scope": (
+            f"{len(results)} skills in the evaluation snapshot; instruction-only contract dry-runs "
+            "plus one offline executable smoke test; entries outside the snapshot are unranked"
+        ),
         "external_actions_executed": False,
         "levels": {
             "A｜優先推薦": "PASS、low risk、無 connector、external_write.allowed=false",
@@ -102,6 +106,8 @@ def main() -> int:
         f"| 風險分布 | low {risks.get('low', 0)}；medium {risks.get('medium', 0)}；high {risks.get('high', 0)} |",
         "| 外部操作 | 0 次；所有 instruction-only 技能只做唯讀 dry-run |",
         "",
+        f"另有 {candidate_count} 個 candidate skills 未納入這份測試快照，保留於 registry 且未評分。",
+        "",
         "## 完整排名",
         "",
         "| 排名 | Skill ID | 名稱 | Runtime | Risk | 分數 | 分級 | 測試範圍 | Connector | 外部寫入 | 狀態 |",
@@ -119,11 +125,11 @@ def main() -> int:
         "",
         "## 測試解讀限制",
         "",
-        "107 個 `instruction_only` skills 的通過結果代表封裝、manifest、標準段落、activation、來源與四類 eval 案例通過；它們沒有被擅自執行外部服務操作。唯一的 Python skill `data_analysis` 使用隔離 CSV fixture 完成離線 smoke test。真實 connector、部署、發送、付費與第三方寫入仍需另行取得人工批准與 integration test。",
+        f"{sum(result['runtime'] == 'instruction_only' for result in results)} 個 `instruction_only` skills 的通過結果代表封裝、manifest、標準段落、activation、來源與四類 eval 案例通過；它們沒有被擅自執行外部服務操作。唯一的 Python skill `data_analysis` 使用隔離 CSV fixture 完成離線 smoke test。真實 connector、部署、發送、付費與第三方寫入仍需另行取得人工批准與 integration test。",
         "",
         "## 相關檔案",
         "",
-        "- [`skills.json`](../skills.json)：108 個完整 skills 依推薦排名排序；OpenAPI、MCP 與 workflow 輔助 entries 保留於排序區段之後，且不虛構測試分數。",
+        f"- [`skills.json`](../skills.json) 收錄 {len(results)} 個已排名的 skills。候選技能與 OpenAPI、MCP 與 workflow 輔助 entries 均列於排序區段之後，未評分。",
         "- [`docs/evaluations/github-skills-test-results.json`](evaluations/github-skills-test-results.json)：逐一測試的機器可讀結果。",
         "- [`docs/evaluations/github-skills-test-results.csv`](evaluations/github-skills-test-results.csv)：適合試算表與分析工具的平面結果。",
         "- [`docs/manifest-contract.md`](manifest-contract.md)：manifest 欄位與權限資料流契約。",

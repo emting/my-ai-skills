@@ -1,0 +1,141 @@
+{
+  "id": "asset-generator",
+  "name": "依規格生成與資產清單",
+  "version": "0.1.0",
+  "description": "已定規格，要製作可追蹤的圖片或系列素材時使用；不處理概念未定或僅加工已有圖片。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+  "entrypoint": "SKILL.md",
+  "runtime": "instruction_only",
+  "inputs": {
+    "request": {
+      "type": "text",
+      "required": true
+    },
+    "source_materials": {
+      "type": "text_or_files",
+      "required": true,
+      "description": "批准的 brief、素材 ID、尺寸、比例、權利、參考圖、成本上限"
+    },
+    "constraints": {
+      "type": "object",
+      "required": true
+    }
+  },
+  "outputs": {
+    "result": {
+      "type": "files_or_markdown",
+      "description": "asset_manifest.json、實際原圖、審閱縮圖；有費用附分服務帳。"
+    },
+    "handoff": {
+      "type": "json",
+      "description": "media-handoff.schema.json"
+    },
+    "verification": {
+      "type": "markdown"
+    }
+  },
+  "permissions": {
+    "filesystem_read": true,
+    "filesystem_write": true,
+    "network": false,
+    "shell": true,
+    "browser_automation": false,
+    "third_party_processing": false,
+    "git": false
+  },
+  "safety": {
+    "handles_sensitive_data": true,
+    "requires_user_confirmation": true,
+    "destructive": false,
+    "rules": [
+      "只使用有權處理的資料；原檔不覆寫；未授權不得外送、移除來源浮水印、發布、部署、改權限、付費或自動重試。外部生成須當次可見報價與分階段人工批准，先試件再放量；成本不明即停。生成畫面不得冒稱事實或實測。公開前需人工驗收。"
+    ],
+    "stop_conditions": [
+      "工具不存在只交 prompt 與待生成清單；費用不明、未批准或超額即停。",
+      "授權、成本、必要規格或素材無法確認時停止相關工序。"
+    ],
+    "approval_scope": [
+      "exact_action",
+      "exact_target",
+      "exact_cost",
+      "exact_diff"
+    ],
+    "audit_requirements": [
+      "record_sources",
+      "record_assumptions",
+      "record_approval_before_write"
+    ],
+    "rollback_required": false,
+    "dry_run_default": true,
+    "data_minimization": "redact_by_default"
+  },
+  "risk_level": "medium",
+  "schema_version": "1.1.0",
+  "contract_version": "1.1.0",
+  "activation_policy": "explicit_request",
+  "capabilities": {
+    "filesystem": "workspace_read_write",
+    "network": "none",
+    "shell": "local",
+    "git": "none",
+    "browser": "none"
+  },
+  "connectors": [],
+  "data_egress": {
+    "mode": "none",
+    "connectors": [],
+    "allowed_data_classes": [],
+    "approval_required": true,
+    "minimize_and_redact": true,
+    "retention": "none_by_default"
+  },
+  "external_write": {
+    "allowed": false,
+    "mode": "draft_or_read_only",
+    "approval_required": true,
+    "approval_scope": []
+  },
+  "execution": {
+    "executor": "instruction_only",
+    "adapter": "SKILL.md",
+    "network_is_not_implied": true
+  },
+  "activation": {
+    "positive_examples": [
+      "已定規格，要製作可追蹤的圖片或系列素材"
+    ],
+    "negative_examples": [
+      "概念未定或僅加工已有圖片"
+    ],
+    "exclude_when": [
+      "概念未定或僅加工已有圖片",
+      "未明確指定或缺少授權時不自行啟動。"
+    ],
+    "priority": 50,
+    "delegates_to": [
+      "character-designer",
+      "sprite-processor",
+      "gif-animator",
+      "creative-qa",
+      "video-renderer"
+    ],
+    "selection_notes": "只載入任務所需工序；以實際工具能力及權限為準。"
+  },
+  "related_skills": [
+    "character-designer",
+    "sprite-processor",
+    "gif-animator",
+    "creative-qa",
+    "video-renderer"
+  ],
+  "platforms": [
+    "markdown",
+    "codex",
+    "chatgpt"
+  ],
+  "source": {
+    "type": "original",
+    "status": "candidate_unverified",
+    "sha256": "660f7aca5de6010d62e258f17723e10d2fcc3df700e2ece597a5407af1e49f97",
+    "hash_algorithm": "sha256"
+  }
+}

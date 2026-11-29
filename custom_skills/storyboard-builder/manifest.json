@@ -1,0 +1,139 @@
+{
+  "id": "storyboard-builder",
+  "name": "分鏡與可渲染時間軸規格",
+  "version": "0.1.0",
+  "description": "腳本已定，要建立分鏡、時間軸及素材需求時使用；不處理事實未確認、只要模型 prompt 或長片選段。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+  "entrypoint": "SKILL.md",
+  "runtime": "instruction_only",
+  "inputs": {
+    "request": {
+      "type": "text",
+      "required": true
+    },
+    "source_materials": {
+      "type": "text_or_files",
+      "required": true,
+      "description": "腳本版本、受眾、片長、畫幅、風格卡、素材清單；可選實際配音"
+    },
+    "constraints": {
+      "type": "object",
+      "required": true
+    }
+  },
+  "outputs": {
+    "result": {
+      "type": "files_or_markdown",
+      "description": "storyboard.json（shot_id,start_ms,end_ms,voice_ref,visual_asset_ids,caption,camera,transition,review_status），分鏡表；無配音不宣稱精準同步。"
+    },
+    "handoff": {
+      "type": "json",
+      "description": "media-handoff.schema.json"
+    },
+    "verification": {
+      "type": "markdown"
+    }
+  },
+  "permissions": {
+    "filesystem_read": false,
+    "filesystem_write": true,
+    "network": false,
+    "shell": false,
+    "browser_automation": false,
+    "third_party_processing": false,
+    "git": false
+  },
+  "safety": {
+    "handles_sensitive_data": true,
+    "requires_user_confirmation": true,
+    "destructive": false,
+    "rules": [
+      "只使用有權處理的資料；原檔不覆寫；未授權不得外送、移除來源浮水印、發布、部署、改權限、付費或自動重試。外部生成須當次可見報價與分階段人工批准，先試件再放量；成本不明即停。生成畫面不得冒稱事實或實測。公開前需人工驗收。"
+    ],
+    "stop_conditions": [
+      "來源矛盾或片長不足先回報；未批准腳本不進付費製作。",
+      "授權、成本、必要規格或素材無法確認時停止相關工序。"
+    ],
+    "approval_scope": [
+      "exact_action",
+      "exact_target",
+      "exact_cost",
+      "exact_diff"
+    ],
+    "audit_requirements": [
+      "record_sources",
+      "record_assumptions",
+      "record_approval_before_write"
+    ],
+    "rollback_required": false,
+    "dry_run_default": true,
+    "data_minimization": "redact_by_default"
+  },
+  "risk_level": "medium",
+  "schema_version": "1.1.0",
+  "contract_version": "1.1.0",
+  "activation_policy": "explicit_request",
+  "capabilities": {
+    "filesystem": "workspace_write",
+    "network": "none",
+    "shell": "none",
+    "git": "none",
+    "browser": "none"
+  },
+  "connectors": [],
+  "data_egress": {
+    "mode": "none",
+    "connectors": [],
+    "allowed_data_classes": [],
+    "approval_required": true,
+    "minimize_and_redact": true,
+    "retention": "none_by_default"
+  },
+  "external_write": {
+    "allowed": false,
+    "mode": "draft_or_read_only",
+    "approval_required": true,
+    "approval_scope": []
+  },
+  "execution": {
+    "executor": "instruction_only",
+    "adapter": "SKILL.md",
+    "network_is_not_implied": true
+  },
+  "activation": {
+    "positive_examples": [
+      "腳本已定，要建立分鏡、時間軸及素材需求"
+    ],
+    "negative_examples": [
+      "事實未確認、只要模型 prompt 或長片選段"
+    ],
+    "exclude_when": [
+      "事實未確認、只要模型 prompt 或長片選段",
+      "未明確指定或缺少授權時不自行啟動。"
+    ],
+    "priority": 50,
+    "delegates_to": [
+      "visual-style-analyzer",
+      "asset-generator",
+      "video-renderer",
+      "veo-short-video-prompt-engineer"
+    ],
+    "selection_notes": "只載入任務所需工序；以實際工具能力及權限為準。"
+  },
+  "related_skills": [
+    "visual-style-analyzer",
+    "asset-generator",
+    "video-renderer",
+    "veo-short-video-prompt-engineer"
+  ],
+  "platforms": [
+    "markdown",
+    "codex",
+    "chatgpt"
+  ],
+  "source": {
+    "type": "original",
+    "status": "candidate_unverified",
+    "sha256": "4a716bc968c3ea9151323613a54835d186bef66333c392a1d643b9b79d3c6de6",
+    "hash_algorithm": "sha256"
+  }
+}
