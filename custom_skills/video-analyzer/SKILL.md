@@ -1,10 +1,10 @@
 ---
 name: video-analyzer
-description: "分析有權存取的影片、音軌、鏡頭及時間碼時使用；不處理只有逐字稿摘要或剪輯選段。候選 v0.1，須明確呼叫，尚未真實任務驗證。"
+description: "分析有權存取的影片、音軌、鏡頭及時間碼時使用；不處理只有逐字稿摘要或剪輯選段。候選 v0.2，須明確呼叫，尚未真實任務驗證。"
 ---
 # 影片技術拆解與時間碼證據 Skill
 
-候選 v0.1.0；主要執行環境：Codex。此為 instruction-only 指令，不是已安裝的執行器。
+候選 v0.2.0；主要執行環境：Codex。此為 instruction-only 指令，不是已安裝的執行器。
 
 ## 觸發與輸入
 
@@ -20,6 +20,8 @@ description: "分析有權存取的影片、音軌、鏡頭及時間碼時使用
 ## 輸出契約
 
 media-info.json、shots.csv（shot_id,start_ms,end_ms,frame_path,confidence）、影格索引；有音軌且 ASR 可用才交 transcript.srt。
+
+以 FFprobe 量測來源時長，四捨五入至毫秒，將 duration_ms、asset_id、path、version 寫入素材清單。剪輯端用 source_asset_id 和來源檔時間碼選取區間。
 
 完成條件：已報告鏡頭有證據、時間碼在片長內，未覆蓋區間明列。
 
@@ -45,4 +47,4 @@ media-info.json、shots.csv（shot_id,start_ms,end_ms,frame_path,confidence）�
 
 ## 來源追蹤
 
-original / 0.1.0；由共用影音與美術工作流候選規格改寫為公開可重用版本，未包含私有工作區網址或個人素材。
+original / 0.2.0；由共用影音與美術工作流候選規格改寫為公開可重用版本，未包含私有工作區網址或個人素材。

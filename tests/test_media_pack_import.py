@@ -26,12 +26,14 @@ def pack_and_checkout(tmp_path: Path) -> tuple[Path, Path]:
         Path('scripts/smoke_media_fixture.py'),
         Path('scripts/validate_media_contracts.py'),
         Path('tests/test_media_contracts.py'),
+        Path('tests/test_media_clip_handoff.py'),
+        Path('examples/media/synthetic-cut.json'),
     ]
     for path in paths:
         (source / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, source / path)
     (source / 'registry-additions.json').write_text(
-        json.dumps({'skills': candidates}), encoding='utf-8'
+        json.dumps({'pack_version': '0.2.0', 'skills': candidates}), encoding='utf-8'
     )
     return source, target
 
@@ -54,7 +56,7 @@ def test_dry_run_apply_and_reimport(pack_and_checkout: tuple[Path, Path]) -> Non
     applied = run_import(source, target, '--apply')
     assert applied.returncode == 0, applied.stderr
     registry = (target / 'skills.json').read_bytes()
-    assert json.loads(registry) == json.loads((source / 'registry-additions.json').read_bytes())
+    assert json.loads(registry)['skills'] == json.loads((source / 'registry-additions.json').read_bytes())['skills']
     for file in source.rglob('*'):
         if file.is_file() and file.name != 'registry-additions.json':
             assert (target / file.relative_to(source)).read_bytes() == file.read_bytes()

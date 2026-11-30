@@ -109,6 +109,10 @@
           },
           "required": {
             "type": "boolean"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -130,6 +134,62 @@
     "next_skill": {
       "type": "string",
       "minLength": 1
+    },
+    "clip": {
+      "type": "object",
+      "properties": {
+        "source_asset_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "output_asset_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_ms": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "start_ms",
+              "end_ms",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "source_asset_id",
+        "output_asset_id",
+        "start_ms",
+        "end_ms",
+        "cues"
+      ],
+      "additionalProperties": false,
+      "description": "One contiguous cut in source milliseconds. Subtitle cues use milliseconds from the start of the clip."
     }
   },
   "required": [

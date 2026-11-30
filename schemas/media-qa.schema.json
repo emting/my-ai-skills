@@ -31,6 +31,10 @@
           },
           "required": {
             "type": "boolean"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -45,6 +49,35 @@
         "additionalProperties": false
       },
       "minItems": 1
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "project_id",
+        "run_id",
+        "asset_id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "Binds a clip QA report to one output asset version and handoff run. Pass and fail checks name local evidence files."
     }
   },
   "required": [

@@ -1,8 +1,8 @@
 {
   "id": "media-qa",
   "name": "影音技術與檔案交付驗收",
-  "version": "0.1.0",
-  "description": "客觀驗收實際影片、音訊、GIF 或圖片時使用；不處理內容敘事、品牌、美術或正式發布審核。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+  "version": "0.2.0",
+  "description": "客觀驗收實際影片、音訊、GIF 或圖片時使用；不處理內容敘事、品牌、美術或正式發布審核。候選 v0.2，須明確呼叫，尚未真實任務驗證。",
   "entrypoint": "SKILL.md",
   "runtime": "instruction_only",
   "inputs": {
@@ -23,7 +23,7 @@
   "outputs": {
     "result": {
       "type": "files_or_markdown",
-      "description": "media_qa.json（file,check,expected,actual,status,evidence）；錯誤與命令；不適用項標明。"
+      "description": "media_qa.json（file,check,expected,actual,status,evidence）；錯誤與命令；不適用項標明。單段剪輯的 QA 附 subject 與可開啟的量測證據。"
     },
     "handoff": {
       "type": "json",
@@ -135,7 +135,7 @@
   "source": {
     "type": "original",
     "status": "candidate_unverified",
-    "sha256": "8132921179b1fcce01c57d0504d0d85e57d1fd2998c4a7834aa319f2de80ce33",
+    "sha256": "172d5faff701cc2f3638ee36ff08fb90576215527c36e15dd4b269de3bd13f27",
     "hash_algorithm": "sha256"
   }
 }

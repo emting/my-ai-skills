@@ -1,8 +1,8 @@
 {
   "id": "podcast-clipper",
   "name": "Podcast 精華剪輯實作與批次輸出",
-  "version": "0.1.0",
-  "description": "依核准切點實際剪輯錄音或影片時使用；不處理尚未選段或從零生成旁白。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+  "version": "0.2.0",
+  "description": "依核准切點實際剪輯錄音或影片時使用；不處理尚未選段或從零生成旁白。候選 v0.2，須明確呼叫，尚未真實任務驗證。",
   "entrypoint": "SKILL.md",
   "runtime": "instruction_only",
   "inputs": {
@@ -23,7 +23,7 @@
   "outputs": {
     "result": {
       "type": "files_or_markdown",
-      "description": "review.mp4、SRT（有字幕）、EDL/JSON、來源與切點清單；未要求縮圖略過。"
+      "description": "review.mp4、SRT（有字幕）、EDL/JSON、來源與切點清單；未要求縮圖略過。單段等速剪輯附 handoff.clip、素材清單與 QA。"
     },
     "handoff": {
       "type": "json",
@@ -133,7 +133,7 @@
   "source": {
     "type": "original",
     "status": "candidate_unverified",
-    "sha256": "d29c94589ddebccb54ee3fff12f1222c8c94be364f73edbcef0a8ad2fa69b5c7",
+    "sha256": "abc2e2d50213f965caecc7f8e892b13bc0b172121a3aad372ee5125af6ae1c2e",
     "hash_algorithm": "sha256"
   }
 }

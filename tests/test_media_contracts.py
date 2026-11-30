@@ -34,7 +34,8 @@ class Tests(unittest.TestCase):
         for x in candidates:
             m=json.loads((ROOT/x['manifest']).read_text());s=(ROOT/x['instruction_file']).read_text()
             for k in ('id','name','description','runtime','risk_level'):self.assertEqual(x[k],m[k])
-            self.assertEqual(m['version'], '0.1.0')
+            expected_version = '0.2.0' if x['id'] in {'video-analyzer', 'podcast-clipper', 'media-qa'} else '0.1.0'
+            self.assertEqual(m['version'], expected_version)
             self.assertEqual(m['runtime'], 'instruction_only')
             self.assertEqual(m['activation_policy'], 'explicit_request')
             self.assertEqual(m['source']['status'], 'candidate_unverified')

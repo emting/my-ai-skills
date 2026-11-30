@@ -745,9 +745,27 @@ python scripts/import_skill_zip.py --archive /path/to/skills_export.zip
 
 `skills.json` 是快速索引；每個本地技能的 `manifest.json` 才是該技能名稱、版本、輸入、輸出、權限、風險與安全條件的權威來源。pull request 不應只修改其中一份而讓兩者產生 drift。
 
-## Media Skills Pack v0.1
+## Media Skills Pack v0.2 候選版
 
-這批 11 個技能以 `0.1.0`、`instruction_only` 納管，僅在明確要求時啟用。技能原始檔位於 `custom_skills/`，共用的交付、分鏡、素材與 QA 契約位於 `schemas/media-*.schema.json`。
+v0.2 串接 `video-analyzer`、`podcast-clipper` 與 `media-qa` 的單段等速剪輯交接。這三個技能的版本為 `0.2.0`，其餘八個媒體候選技能沿用 `0.1.0`。安裝基線、patch 指令與實測結果見 [SPRINT_REPORT.md](SPRINT_REPORT.md)。原有四種獨立 JSON 可沿用 v0.1 驗證指令。
+
+1. **來源與成品。** 素材清單以唯一 `asset_id` 索引，每個參與剪輯的檔案填入 FFprobe 量測並四捨五入至毫秒的 `duration_ms`。交接的 `clip.source_asset_id` 與 `clip.output_asset_id` 必須分別對應到 `input_refs`、`outputs` 中相同路徑與版本的可用檔案。
+2. **剪輯與字幕。** `clip` 的 `[start_ms, end_ms)` 使用來源時間軸，須位於來源時長內。這個契約適用於成品時長等於該區間長度的單段剪輯。`clip.cues` 使用成品時間軸，起點為零。每條字幕須有文字、正時長，依序排列且互不重疊。可留空檔、共用前後邊界或以空陣列表示無字幕。
+3. **QA 與交接。** `qa.subject` 綁定 `project_id`、`run_id`、成品 `asset_id` 與 `version`。每項 `pass`、`fail` 須有實測 `actual`、指向 QA 目錄內非空檔案的 `evidence` 與該檔案的 `evidence_sha256`。`unknown`、`not_applicable` 的 `actual` 填 `null`，可在 `evidence` 說明原因。交接逐項保留名稱、狀態、必檢標記、證據與雜湊。驗證器核對檔案、雜湊與紀錄一致性。量測方式與判讀由執行該項檢查的人或工具負責。
+
+從 repo 根目錄在新目錄重建範例。產出包含來源與剪輯 MP4、SRT、FFprobe JSON、解碼影格的 MD5 與三份交接文件。環境需要 Python 3.11+、Pillow、jsonschema、FFmpeg（含 libx264 與 mov_text）與 FFprobe。
+
+```bash
+python scripts/smoke_media_fixture.py --output-dir outputs/media-v02
+python scripts/validate_media_contracts.py handoff outputs/media-v02/handoff.json \
+  --assets outputs/media-v02/assets.json --qa outputs/media-v02/qa.json
+```
+
+交接文件含有 `clip` 時須提供兩份配套文件。含有 `subject` 的 QA 可用 `qa <檔案>` 單獨驗證。範例的字幕視覺審閱維持必檢且 `unknown`，所以契約可通過驗證，技術放行仍須等待人審。[合成切點與字幕範例](examples/media/synthetic-cut.json)
+
+### v0.1 原始套件匯入
+
+原始 v0.1 的 11 個技能皆以 `0.1.0`、`instruction_only` 納管，僅在明確要求時啟用。技能原始檔位於 `custom_skills/`，共用的交付、分鏡、素材與 QA 契約位於 `schemas/media-*.schema.json`。
 
 來源為使用者核准的 `media-skills-v0.1.zip`。SHA-256 為 `c4265d6562e6c0194317998a38499436ab51b2d940444c096b97df9af424e45f`。若要把同一份 pack 匯入尚未安裝的相容 checkout，請先從已核對的 ZIP 解壓縮，再以本 repository 的匯入工具執行 dry-run：
 

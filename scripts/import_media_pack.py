@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import the extracted Media Skills Pack v0.1 into a skills checkout."""
+"""Import an extracted v0.1 or v0.2 candidate Media Skills Pack into a skills checkout."""
 
 import argparse
 import hashlib
@@ -16,6 +16,12 @@ SUPPORT_FILES = [
     Path('scripts/validate_media_contracts.py'),
     Path('scripts/smoke_media_fixture.py'),
     Path('tests/test_media_contracts.py'),
+]
+
+CLIP_SKILLS = {'video-analyzer', 'podcast-clipper', 'media-qa'}
+CLIP_SUPPORT_FILES = [
+    Path('examples/media/synthetic-cut.json'),
+    Path('tests/test_media_clip_handoff.py'),
 ]
 
 
@@ -35,12 +41,18 @@ def read_json(path: Path) -> dict:
 def build_plan(source: Path, repo: Path) -> tuple[dict, dict[Path, bytes]]:
     """Validate candidate metadata and load only the files to be imported."""
     registry = read_json(checked_path(repo, Path('skills.json')))
-    additions = read_json(checked_path(source, Path('registry-additions.json')))['skills']
+    pack = read_json(checked_path(source, Path('registry-additions.json')))
+    version = pack.get('pack_version', '0.1.0')
+    if version not in ('0.1.0', '0.2.0'):
+        raise ValueError(f'Unsupported media pack version: {version!r}')
+    additions = pack['skills']
     ids = [entry['id'] for entry in registry['skills'] + additions]
     if len(ids) != len(set(ids)):
         raise ValueError('Duplicate skill IDs: stop; review existing package.')
     if len(additions) != 11:
-        raise ValueError('Media Skills Pack v0.1 must contain 11 candidates.')
+        raise ValueError('Media Skills Pack must contain 11 candidates.')
+    if version == '0.2.0' and not CLIP_SKILLS <= {entry['id'] for entry in additions}:
+        raise ValueError('Missing v0.2 clip handoff candidates.')
 
     files = {}
     for entry in additions:
@@ -68,7 +80,7 @@ def build_plan(source: Path, repo: Path) -> tuple[dict, dict[Path, bytes]]:
             any(manifest[key] != entry[key] for key in ('id', 'name', 'description', 'runtime', 'risk_level', 'activation_policy'))
             or manifest['entrypoint'] != 'SKILL.md'
             or manifest['runtime'] != 'instruction_only'
-            or manifest['version'] != '0.1.0'
+            or manifest['version'] != (version if skill_id in CLIP_SKILLS else '0.1.0')
             or manifest['source']['status'] != 'candidate_unverified'
             or manifest['source']['sha256'] != hashlib.sha256(instruction_bytes).hexdigest()
         ):
@@ -76,7 +88,7 @@ def build_plan(source: Path, repo: Path) -> tuple[dict, dict[Path, bytes]]:
         files[instruction] = instruction_bytes
         files[manifest_path] = checked_path(source, manifest_path).read_bytes()
 
-    for relative in SUPPORT_FILES:
+    for relative in SUPPORT_FILES + (CLIP_SUPPORT_FILES if version == '0.2.0' else []):
         if checked_path(repo, relative).exists():
             raise ValueError(f'Existing destination path: {relative}')
         files[relative] = checked_path(source, relative).read_bytes()

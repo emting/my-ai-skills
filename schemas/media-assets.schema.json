@@ -73,6 +73,11 @@
               "blocked",
               "missing"
             ]
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Measured media duration in milliseconds."
           }
         },
         "required": [

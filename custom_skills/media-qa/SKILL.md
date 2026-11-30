@@ -1,10 +1,10 @@
 ---
 name: media-qa
-description: "客觀驗收實際影片、音訊、GIF 或圖片時使用；不處理內容敘事、品牌、美術或正式發布審核。候選 v0.1，須明確呼叫，尚未真實任務驗證。"
+description: "客觀驗收實際影片、音訊、GIF 或圖片時使用；不處理內容敘事、品牌、美術或正式發布審核。候選 v0.2，須明確呼叫，尚未真實任務驗證。"
 ---
 # 影音技術與檔案交付驗收 Skill
 
-候選 v0.1.0；主要執行環境：Codex。此為 instruction-only 指令，不是已安裝的執行器。
+候選 v0.2.0；主要執行環境：Codex。此為 instruction-only 指令，不是已安裝的執行器。
 
 ## 觸發與輸入
 
@@ -20,6 +20,8 @@ description: "客觀驗收實際影片、音訊、GIF 或圖片時使用；不�
 ## 輸出契約
 
 media_qa.json（file,check,expected,actual,status,evidence）；錯誤與命令；不適用項標明。
+
+驗收單段剪輯時，以 qa.subject 核對 project_id、run_id、asset_id 與 version。pass／fail 填入實測 actual 、QA 目錄下的證據檔相對路徑與 evidence_sha256；待測項填 unknown 與 null。交接須保留每項檢查的狀態、證據與 required。執行 validate_media_contracts.py handoff 並帶入 --assets 與 --qa。
 
 完成條件：所有適用必檢項有量測證據且通過才技術放行；另保留內容人審。
 
@@ -45,4 +47,4 @@ media_qa.json（file,check,expected,actual,status,evidence）；錯誤與命令�
 
 ## 來源追蹤
 
-original / 0.1.0；由共用影音與美術工作流候選規格改寫為公開可重用版本，未包含私有工作區網址或個人素材。
+original / 0.2.0；由共用影音與美術工作流候選規格改寫為公開可重用版本，未包含私有工作區網址或個人素材。
