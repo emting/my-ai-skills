@@ -776,3 +776,5 @@ python scripts/smoke_media_fixture.py
 ## Contributing and Security
 
 歡迎透過 pull request 提交新技能、測試、文件與治理改善。請先閱讀 [`CONTRIBUTING.md`](CONTRIBUTING.md)、[`AGENTS.md`](AGENTS.md) 與 [`SECURITY.md`](SECURITY.md)。安全問題請不要直接公開秘密或可利用 payload；請依照 `SECURITY.md` 的私密回報流程處理。
+
+可重用美術參考：[角色一致性母表](docs/character-consistency-template.md)（固定辨識點、跨鏡頭驗收；不觸發生成）。
