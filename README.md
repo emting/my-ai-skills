@@ -7,11 +7,11 @@
 
 > **目前定位：** 可供個人與社群共同維護的 skills prototype。所有涉及第三方服務寫入、部署、預算、憑證或破壞性操作，仍必須依照 skill manifest 與 `SECURITY.md` 的人工批准規則執行。
 
-本版本已將兩批使用者提供的技能來源正規化並納管至 `custom_skills/`：第一批 Markdown 備份含 **66 項 skills**；最新 `skills_export.zip` 含 91 項，其中 63 項與既有 ID 重疊而保留原版本，另有 **28 項以獨立 ID 新增**。目前 repository 共 108 個可安裝套件與 118 個 registry entries；每個新增項目都具備獨立的 `SKILL.md`、`manifest.json`、來源 SHA-256、輸入／輸出契約、權限宣告、風險分級、人工核准點與停止條件。完整來源索引請見 [`docs/skill-archive-catalog.md`](docs/skill-archive-catalog.md) 與 [`docs/skill-archive-catalog-zip.md`](docs/skill-archive-catalog-zip.md)。
+本版本已將兩批使用者提供的技能來源正規化並納管至 `custom_skills/`：第一批 Markdown 備份含 **66 項 skills**；最新 `skills_export.zip` 含 91 項，其中 63 項與既有 ID 重疊而保留原版本，另有 **28 項以獨立 ID 新增**。目前 repository 共 119 個可安裝套件與 129 個 registry entries；每個新增項目都具備獨立的 `SKILL.md`、`manifest.json`、來源 SHA-256、輸入／輸出契約、權限宣告、風險分級、人工核准點與停止條件。完整來源索引請見 [`docs/skill-archive-catalog.md`](docs/skill-archive-catalog.md) 與 [`docs/skill-archive-catalog-zip.md`](docs/skill-archive-catalog-zip.md)。
 
 ## Recommended Starting Points
 
-為了讓使用者不必先閱讀 108 個 skill 的完整內容，repository 另提供一份依照逐一測試、風險、connector 依賴與外部寫入邊界產生的 [推薦索引與完整排序](docs/recommendation-index.md)。目前 108 個完整 skills 均通過適用的契約測試；其中 21 個列為 **A｜優先推薦**、30 個列為 **A-｜條件優先推薦**、57 個列為 **B｜條件推薦**，沒有 C 級技能。`skills.json` 已依此排名排列，並在每個完整 skill entry 附上 `recommendation.rank`、`score`、`level`、`test_scope`、`status` 與安全判定理由；OpenAPI、MCP 與 workflow 輔助 entries 保留在 registry 後段，不虛構測試分數。
+[推薦索引與完整排序](docs/recommendation-index.md) 依既有測試快照、風險、connector 依賴與外部寫入邊界產生。快照涵蓋 108 個 skills，均通過適用的契約測試；其中 21 個列為 **A｜優先推薦**、30 個列為 **A-｜條件優先推薦**、57 個列為 **B｜條件推薦**，沒有 C 級技能。`skills.json` 已依此排名排列，並在每個已排名的 skill entry 附上 `recommendation.rank`、`score`、`level`、`test_scope`、`status` 與安全判定理由；11 個 Media Skills Pack 候選技能及 OpenAPI、MCP、workflow 輔助 entries 均保留在 registry 後段，未評分。
 
 | 選擇情境 | 建議入口 | 使用邊界 |
 |---|---|---|
@@ -314,7 +314,7 @@ python scripts/generate_recommendation_index.py \\
   --output-markdown docs/recommendation-index.md
 ```
 
-此生成器只會對測試快照中的完整 local skills 加入 recommendation metadata，並將沒有納入本次安全測試的 OpenAPI、MCP 或 workflow 輔助 entries 保留在 registry 後段，不會替它們虛構分數。修改推薦規則時，必須同步更新生成器、`docs/manifest-contract.md`、推薦索引、測試快照與 CHANGELOG。
+此生成器依測試快照加入 recommendation metadata，並將快照之外的候選技能及 OpenAPI、MCP、workflow 輔助 entries 保留在 registry 後段。修改推薦規則時，必須同步更新生成器、`docs/manifest-contract.md`、推薦索引、測試快照與 CHANGELOG。
 
 ### 10. Pull Request 前的完整檢查
 
@@ -697,7 +697,7 @@ python scripts/smoke_test_skills.py
 python scripts/install_local_skills.py --uninstall
 ```
 
-本 repository 目前包含 108 個可安裝套件，其中 107 個是 instruction-only skills，1 個是 Python CLI。`smoke_test_skills.py` 對 instruction-only skills 只做唯讀 dry-run，不會自動登入、發送網路請求、部署、推送或修改第三方服務。
+本 repository 目前包含 119 個可安裝套件，其中 118 個是 instruction-only skills，1 個是 Python CLI。`smoke_test_skills.py` 對 instruction-only skills 只做唯讀 dry-run，不會自動登入、發送網路請求、部署、推送或修改第三方服務。
 
 ## Safety
 
@@ -730,7 +730,7 @@ python -m compileall -q custom_skills tests scripts
 python scripts/self_assessment.py
 ```
 
-`self_assessment.py` 使用 [`docs/self-assessment-rubric.md`](docs/self-assessment-rubric.md) 的 10 維度量表，並以 `evals/skills.json` 的 108 組技能契約案例檢查封裝完整度、來源可重現性、權限資料流、觸發選擇、安全治理、行為評估、可維護性與 CI 品質。GitHub Actions 將 **9.5/10** 設為最低品質閘門；分數必須由腳本重現，不接受只依賴人工宣稱的自評。
+`self_assessment.py` 使用 [`docs/self-assessment-rubric.md`](docs/self-assessment-rubric.md) 的 10 維度量表，並以 `evals/skills.json` 的 119 組技能契約案例檢查封裝完整度、來源可重現性、權限資料流、觸發選擇、安全治理、行為評估、可維護性與 CI 品質。GitHub Actions 將 **9.5/10** 設為最低品質閘門；分數必須由腳本重現，不接受只依賴人工宣稱的自評。
 
 若要重新匯入技能備份，可使用同一個入口處理 Markdown 備份或目錄型 ZIP。Markdown 匯入器會保留既有技能並依來源段落重建；ZIP 匯入器會安全解壓、拒絕路徑穿越與 symlink、保留 `references/` 與 `assets/` 等附加資源，且只新增尚不存在的 skill ID：
 
@@ -744,6 +744,26 @@ python scripts/import_skill_zip.py --archive /path/to/skills_export.zip
 匯入工具只會產生標準化的 instruction-only skill 套件與 registry metadata；它不會自動啟動外部服務、提交秘密或執行第三方寫入操作。匯入後必須重新執行上述驗證命令。ZIP 來源會保存於 `docs/sources/`，並以 archive SHA-256 與各 `SKILL.md` SHA-256 提供可重現追蹤。
 
 `skills.json` 是快速索引；每個本地技能的 `manifest.json` 才是該技能名稱、版本、輸入、輸出、權限、風險與安全條件的權威來源。pull request 不應只修改其中一份而讓兩者產生 drift。
+
+## Media Skills Pack v0.1
+
+這批 11 個技能以 `0.1.0`、`instruction_only` 納管，僅在明確要求時啟用。技能原始檔位於 `custom_skills/`，共用的交付、分鏡、素材與 QA 契約位於 `schemas/media-*.schema.json`。
+
+來源為使用者核准的 `media-skills-v0.1.zip`。SHA-256 為 `c4265d6562e6c0194317998a38499436ab51b2d940444c096b97df9af424e45f`。若要把同一份 pack 匯入尚未安裝的相容 checkout，請先從已核對的 ZIP 解壓縮，再以本 repository 的匯入工具執行 dry-run：
+
+```bash
+python scripts/import_media_pack.py /path/to/checkout --source /path/to/media-skills-v0.1
+python scripts/import_media_pack.py /path/to/checkout --source /path/to/media-skills-v0.1 --apply
+```
+
+匯入器只新增技能及共用契約工具，遇到既有 ID 或目的檔案會停止。匯入後從目的 checkout 執行 `python scripts/generate_skill_evals.py`、`python scripts/validate_repo.py` 與 `pytest -q`。
+
+```bash
+python scripts/validate_media_contracts.py qa /path/to/qa.json
+python scripts/smoke_media_fixture.py
+```
+
+合成 smoke 需要 Pillow、jsonschema、ffmpeg 與 ffprobe，ffmpeg 須支援 libx264。測試以幾何圖形建立 Sprite、GIF 和短 MP4，驗證解碼、尺寸、時長與 QA 契約。11 個技能皆維持候選狀態，真實媒體流程、音訊 ASR 與外部模型仍待驗證。
 
 ## Privacy by Default
 

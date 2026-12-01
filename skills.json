@@ -11197,6 +11197,378 @@
         "waf",
         "email"
       ]
+    },
+    {
+      "id": "video-analyzer",
+      "name": "影片技術拆解與時間碼證據",
+      "description": "分析有權存取的影片、音軌、鏡頭及時間碼時使用；不處理只有逐字稿摘要或剪輯選段。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/video-analyzer/",
+      "entrypoint": "custom_skills/video-analyzer/SKILL.md",
+      "instruction_file": "custom_skills/video-analyzer/SKILL.md",
+      "manifest": "custom_skills/video-analyzer/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "visual-style-analyzer",
+        "podcast-clipper",
+        "video-editing-preproduction-script-cuts"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "visual-style-analyzer",
+      "name": "視覺語言與五維度拆片",
+      "description": "研究影片風格、構圖、敘事或節奏時使用；不處理單純抽幀或只寫特定影片模型提示詞。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/visual-style-analyzer/",
+      "entrypoint": "custom_skills/visual-style-analyzer/SKILL.md",
+      "instruction_file": "custom_skills/visual-style-analyzer/SKILL.md",
+      "manifest": "custom_skills/visual-style-analyzer/manifest.json",
+      "permissions": {
+        "filesystem_read": false,
+        "filesystem_write": true,
+        "network": false,
+        "shell": false,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "video-analyzer",
+        "storyboard-builder",
+        "character-designer",
+        "veo-short-video-prompt-engineer"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "character-designer",
+      "name": "原創角色概念與美術規格",
+      "description": "設計新原創角色、服裝、表情與動作時使用；不處理已有角色只需一致性鎖定，或僅裁切現有素材。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/character-designer/",
+      "entrypoint": "custom_skills/character-designer/SKILL.md",
+      "instruction_file": "custom_skills/character-designer/SKILL.md",
+      "manifest": "custom_skills/character-designer/manifest.json",
+      "permissions": {
+        "filesystem_read": false,
+        "filesystem_write": true,
+        "network": false,
+        "shell": false,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "asset-generator",
+        "storyboard-builder"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "asset-generator",
+      "name": "依規格生成與資產清單",
+      "description": "已定規格，要製作可追蹤的圖片或系列素材時使用；不處理概念未定或僅加工已有圖片。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/asset-generator/",
+      "entrypoint": "custom_skills/asset-generator/SKILL.md",
+      "instruction_file": "custom_skills/asset-generator/SKILL.md",
+      "manifest": "custom_skills/asset-generator/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "character-designer",
+        "sprite-processor",
+        "gif-animator",
+        "creative-qa",
+        "video-renderer"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "sprite-processor",
+      "name": "Sprite Sheet 切割與像素資產校正",
+      "description": "將已有像素圖或 spritesheet 轉成可匯入資產時使用；不處理需要生成新角色或遊戲玩法程式。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/sprite-processor/",
+      "entrypoint": "custom_skills/sprite-processor/SKILL.md",
+      "instruction_file": "custom_skills/sprite-processor/SKILL.md",
+      "manifest": "custom_skills/sprite-processor/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "asset-generator",
+        "gif-animator",
+        "media-qa"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "gif-animator",
+      "name": "GIF 動畫素材與循環後製",
+      "description": "製作可重用 GIF 或動作循環時使用；不處理長影片合成或新角色概念。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/gif-animator/",
+      "entrypoint": "custom_skills/gif-animator/SKILL.md",
+      "instruction_file": "custom_skills/gif-animator/SKILL.md",
+      "manifest": "custom_skills/gif-animator/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "sprite-processor",
+        "asset-generator",
+        "media-qa",
+        "video-renderer"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "podcast-clipper",
+      "name": "Podcast 精華剪輯實作與批次輸出",
+      "description": "依核准切點實際剪輯錄音或影片時使用；不處理尚未選段或從零生成旁白。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/podcast-clipper/",
+      "entrypoint": "custom_skills/podcast-clipper/SKILL.md",
+      "instruction_file": "custom_skills/podcast-clipper/SKILL.md",
+      "manifest": "custom_skills/podcast-clipper/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "video-analyzer",
+        "video-editing-preproduction-script-cuts",
+        "media-qa",
+        "creative-qa"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "storyboard-builder",
+      "name": "分鏡與可渲染時間軸規格",
+      "description": "腳本已定，要建立分鏡、時間軸及素材需求時使用；不處理事實未確認、只要模型 prompt 或長片選段。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/storyboard-builder/",
+      "entrypoint": "custom_skills/storyboard-builder/SKILL.md",
+      "instruction_file": "custom_skills/storyboard-builder/SKILL.md",
+      "manifest": "custom_skills/storyboard-builder/manifest.json",
+      "permissions": {
+        "filesystem_read": false,
+        "filesystem_write": true,
+        "network": false,
+        "shell": false,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "visual-style-analyzer",
+        "asset-generator",
+        "video-renderer",
+        "veo-short-video-prompt-engineer"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "video-renderer",
+      "name": "程式化影片合成與可重現渲染",
+      "description": "有分鏡與素材，需要合成影片或多畫幅輸出時使用；不處理缺分鏡、生成新素材或單純精華剪輯。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/video-renderer/",
+      "entrypoint": "custom_skills/video-renderer/SKILL.md",
+      "instruction_file": "custom_skills/video-renderer/SKILL.md",
+      "manifest": "custom_skills/video-renderer/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "storyboard-builder",
+        "asset-generator",
+        "gif-animator",
+        "media-qa",
+        "creative-qa"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "creative-qa",
+      "name": "內容、品牌與美術品質驗收",
+      "description": "審閱實際影片、圖片、遊戲素材是否符合內容及風格時使用；不處理只驗檔案、編碼或尺寸；事實仍待查核。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/creative-qa/",
+      "entrypoint": "custom_skills/creative-qa/SKILL.md",
+      "instruction_file": "custom_skills/creative-qa/SKILL.md",
+      "manifest": "custom_skills/creative-qa/manifest.json",
+      "permissions": {
+        "filesystem_read": false,
+        "filesystem_write": true,
+        "network": false,
+        "shell": false,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "media-qa",
+        "visual-style-analyzer",
+        "character-designer"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
+    },
+    {
+      "id": "media-qa",
+      "name": "影音技術與檔案交付驗收",
+      "description": "客觀驗收實際影片、音訊、GIF 或圖片時使用；不處理內容敘事、品牌、美術或正式發布審核。候選 v0.1，須明確呼叫，尚未真實任務驗證。",
+      "runtime": "instruction_only",
+      "risk_level": "medium",
+      "visibility": "public",
+      "type": "instruction",
+      "location": "custom_skills/media-qa/",
+      "entrypoint": "custom_skills/media-qa/SKILL.md",
+      "instruction_file": "custom_skills/media-qa/SKILL.md",
+      "manifest": "custom_skills/media-qa/manifest.json",
+      "permissions": {
+        "filesystem_read": true,
+        "filesystem_write": true,
+        "network": false,
+        "shell": true,
+        "browser_automation": false,
+        "third_party_processing": false,
+        "git": false
+      },
+      "related_skills": [
+        "video-renderer",
+        "podcast-clipper",
+        "sprite-processor",
+        "gif-animator",
+        "creative-qa"
+      ],
+      "activation_policy": "explicit_request",
+      "tags": [
+        "media",
+        "candidate",
+        "instruction-only"
+      ]
     }
   ],
   "recommendation_index": {
@@ -11204,7 +11576,7 @@
     "source_commit": "fead9bd",
     "source_results": "docs/evaluations/github-skills-test-results.json",
     "documentation": "docs/recommendation-index.md",
-    "scope": "108 installed skills; instruction-only contract dry-runs plus one offline executable smoke test; auxiliary registry references are unranked",
+    "scope": "108 skills in the evaluation snapshot; instruction-only contract dry-runs plus one offline executable smoke test; entries outside the snapshot are unranked",
     "external_actions_executed": false,
     "levels": {
       "A｜優先推薦": "PASS、low risk、無 connector、external_write.allowed=false",

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storyboard",
+  "type": "object",
+  "properties": {
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timing": {
+      "enum": [
+        "estimated",
+        "measured"
+      ]
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "voice_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visual_asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "caption": {
+            "type": "string"
+          },
+          "camera": {
+            "type": "string"
+          },
+          "transition": {
+            "type": "string"
+          },
+          "review_status": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "shot_id",
+          "start_ms",
+          "end_ms",
+          "voice_ref",
+          "visual_asset_ids",
+          "caption",
+          "camera",
+          "transition",
+          "review_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "duration_ms",
+    "timing",
+    "shots"
+  ],
+  "additionalProperties": false
+}
